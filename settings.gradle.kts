@@ -21,6 +21,6 @@ include(":sdk-android")
 // The optional Firebase glue: one messaging service over the SDK's push API. Published as
 // com.funnel-base:funnelbase-android-fcm.
 include(":sdk-android-fcm")
-// The demo app consumes both from source, so a change to the SDK is tried on a device before it
-// is released.
+// The demo app consumes the released SDK from Maven Central, or both modules above from source
+// with FUNNELBASE_LOCAL_SDK=true (docs/demo-app.md).
 include(":demo-android")

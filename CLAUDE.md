@@ -31,6 +31,8 @@ wire), [docs/push.md](docs/push.md) (tokens, payload, rendering, taps),
 - **No secrets in the repo.** Ingest keys and app ids come from `local.properties`
   (`ANALYTICS_API_KEY_DEBUG`, `ANALYTICS_APP_ID_DEBUG`, …); `google-services.json` and
   `local.properties` are gitignored. Never commit either.
+- **The demo uses the released SDK** (`funnelbaseRelease` in the catalog);
+  `FUNNELBASE_LOCAL_SDK=true` swaps in `:sdk-android` / `:sdk-android-fcm` for an unreleased change.
 - **A new `Analytics.track()` call in the demo** goes into `analytics/Events.kt` and
   docs/demo-app.md.
 
@@ -40,6 +42,7 @@ wire), [docs/push.md](docs/push.md) (tokens, payload, rendering, taps),
 ./gradlew --continue :sdk-android:testDebugUnitTest :sdk-android-fcm:testDebugUnitTest \
   :sdk-android:assembleRelease :sdk-android-fcm:assembleRelease \
   :demo-android:testDebugUnitTest :demo-android:assembleDebug
+FUNNELBASE_LOCAL_SDK=true ./gradlew :demo-android:assembleDebug   # the demo against the source here
 ./gradlew publishToMavenLocal   # unsigned, into ~/.m2, for funnelbase-flutter to build against
 ```
 

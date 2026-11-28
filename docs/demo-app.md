@@ -2,8 +2,18 @@
 
 `demo-android` is a trading app that consumes `sdk-android` the way a customer's app would: real
 screens, a sign-up, sign-in and sign-out, an instrument page, a settings screen for push. It builds
-against the SDK's source in this repository, so a change to the SDK is tried on a device before it
-is released.
+against the released SDK from Maven Central (`funnelbaseRelease` in `gradle/libs.versions.toml`),
+so it proves what a customer actually installs.
+
+To try a change to the SDK on a device before it is released, build the demo against the source in
+this repository instead:
+
+```properties
+# local.properties (or an environment variable of the same name)
+FUNNELBASE_LOCAL_SDK=true
+```
+
+The build says which it used (`:demo-android: building against …`).
 
 Module: `demo-android`. Code package: `com.funnelbase.demo.trading`. `applicationId`:
 `com.analytics.demo.trading`, older than the package and kept, because a Firebase project is

@@ -1,4 +1,6 @@
-// The demo app: a trading app that consumes :sdk-android exactly as a customer would.
+// The demo app: a trading app that consumes the SDK exactly as a customer would — the released
+// version from Maven Central by default, or the source in this repository with
+// FUNNELBASE_LOCAL_SDK=true (see `localSdk` below).
 //
 // Like :sdk-android this applies no `org.jetbrains.kotlin.android` plugin — AGP 9 has built-in
 // Kotlin support and rejects it. The Compose compiler plugin is applied on top, at the Kotlin
@@ -122,11 +124,29 @@ fun com.android.build.api.dsl.ApplicationBuildType.analyticsBuildConfig(
     buildConfigField("String", "ANALYTICS_APP_ID", "\"$appId\"")
 }
 
+/**
+ * Which SDK the demo builds against. By default the released one (`funnelbaseRelease` in
+ * gradle/libs.versions.toml), so the demo proves what a customer actually installs. Set
+ * `FUNNELBASE_LOCAL_SDK=true` in local.properties or the environment to build against
+ * :sdk-android and :sdk-android-fcm here instead — how a change is tried on a device before it is
+ * released.
+ */
+val localSdk = analyticsSetting("FUNNELBASE_LOCAL_SDK", "false").toBoolean()
+logger.lifecycle(
+    if (localSdk) ":demo-android: building against the SDK's source here (FUNNELBASE_LOCAL_SDK)."
+    else ":demo-android: building against the released SDK ${libs.versions.funnelbaseRelease.get()}.",
+)
+
 dependencies {
-    implementation(project(":sdk-android"))
-    // Push through Firebase: one messaging service, and no push code in this app at all. The
-    // module resolves without a Firebase project; only the plugin below needs one.
-    implementation(project(":sdk-android-fcm"))
+    if (localSdk) {
+        implementation(project(":sdk-android"))
+        implementation(project(":sdk-android-fcm"))
+    } else {
+        implementation(libs.funnelbase.android)
+        // Push through Firebase: one messaging service, and no push code in this app at all. The
+        // module resolves without a Firebase project; only the plugin above needs one.
+        implementation(libs.funnelbase.android.fcm)
+    }
 
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
