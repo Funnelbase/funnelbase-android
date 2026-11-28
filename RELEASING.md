@@ -58,5 +58,8 @@ not on Maven Central yet.
 
 ## After a release
 
+The demo builds against the released SDK: once the version shows on Maven Central, raise
+`funnelbaseRelease` in `gradle/libs.versions.toml` to it, in a pull request of its own.
+
 The Flutter plugin (`funnelbase-flutter`) depends on this version by its Maven coordinates; raise
 it there when the Flutter packages should take it.

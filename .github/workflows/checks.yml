@@ -1,5 +1,6 @@
 # The gate every pull request passes: the SDK's unit tests, both libraries' release builds, and the
-# demo app built against them, so a change that breaks the demo cannot merge either.
+# demo app built twice — against the released SDK it ships with, and against the source here, so a
+# change that would break the demo at the next release cannot merge either.
 name: checks
 
 on:
@@ -39,6 +40,10 @@ jobs:
           :sdk-android-fcm:assembleRelease
           :demo-android:testDebugUnitTest
           :demo-android:assembleDebug
+      - name: the demo against the SDK's source
+        env:
+          FUNNELBASE_LOCAL_SDK: "true"
+        run: ./gradlew :demo-android:testDebugUnitTest :demo-android:assembleDebug
       - if: failure()
         uses: actions/upload-artifact@v4
         with:

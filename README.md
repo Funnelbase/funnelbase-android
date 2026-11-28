@@ -102,7 +102,8 @@ each, and `Analytics.topics.set(key, subscribed)` records a change.
 
 ## The demo app
 
-`demo-android` is a trading app built on the SDK's source here: screens, sign-up, sign-in, push
+`demo-android` is a trading app built on the released SDK (or the source here with
+`FUNNELBASE_LOCAL_SDK=true`, [docs/demo-app.md](docs/demo-app.md)): screens, sign-up, sign-in, push
 and topics. Put an ingest key in `local.properties` and install it:
 
 ```properties

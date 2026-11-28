@@ -44,6 +44,12 @@ activityCompose = "1.12.4"
 navigationCompose = "2.9.8"
 lifecycle = "2.10.0"
 
+# The released SDK the demo builds against, from Maven Central, as a customer's app would. Not
+# VERSION_NAME in gradle.properties, which is the version being built here and may not be released
+# yet. Raise it after each release (RELEASING.md); FUNNELBASE_LOCAL_SDK=true builds the demo
+# against the source here instead (docs/demo-app.md).
+funnelbaseRelease = "0.5.0"
+
 [libraries]
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
 
@@ -70,6 +76,10 @@ firebase-messaging = { module = "com.google.firebase:firebase-messaging" }
 # --- Test ---
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit" }
 junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+
+# --- The released SDK (demo-android only, unless FUNNELBASE_LOCAL_SDK is set) ---
+funnelbase-android = { module = "com.funnel-base:funnelbase-android", version.ref = "funnelbaseRelease" }
+funnelbase-android-fcm = { module = "com.funnel-base:funnelbase-android-fcm", version.ref = "funnelbaseRelease" }
 
 [plugins]
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
